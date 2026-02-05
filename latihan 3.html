@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head> <!-- tertinggal head-->
+<title>Kalkulator Yuran</title> <!-- pembukaan title tiada-->
+</head>
+<body>
+
+<h2>Kalkulator Yuran</h2>
+
+<label>Yuran Asas (RM):</label><br> <!-- tiada penutup label -->
+<input type="number" id="asas"><br><br>
+
+<label>Diskaun (%):</label><br>
+<input type="number" id="diskaun"><br><br> <!-- tiada id-->
+
+<button onclick="kira()">Kira</button> <!-- salah eja button-->
+
+<p id="jumlah"></p>
+
+<script>
+function kira() { //tiada {
+  // Ambil nilai dari input
+  let yuranAsas = document.getElementById("asas").value;
+  let diskaun = document.getElementById("diskaun").value; // tiada ;
+
+  // Kira jumlah bayaran
+  let jumlahBayar = yuranAsas - (yuranAsas * diskaun / 100);
+
+  // Papar output
+  document.getElementById("jumlah").innerHTML =
+    "Jumlah Bayaran: RM " + jumlahBayar;
+}
+</script>
+
+</body> <!-- tiada penutup body-->
+</html>

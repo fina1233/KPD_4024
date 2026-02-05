@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sistem Tempahan Buku</title>
+</head>
+<body>
+
+<h2>Sistem Tempahan Buku</h2>
+
+<label>Nama Pelanggan:</label><br>
+<input type="text" id="nama"><br><br>
+
+<label>Pilih Buku:</label><br>
+<select id="buku">
+  <option value="Buku Sains">Buku Sains</option>
+  <option value="Buku Matematik">Buku Matematik</option>
+  <option value="Buku Sejarah">Buku Sejarah</option>
+</select><br><br>
+
+<label>Kuantiti:</label><br>
+<input type="number" id="kuantiti" min="1"><br><br>
+
+<button onclick="tempahBuku()">Tempah Buku</button>
+
+<hr>
+
+<h3>Senarai Tempahan</h3>
+<table border="1" width="70%">
+<tr>
+  <th>Nama</th>
+  <th>Buku</th>
+  <th>Kuantiti</th>
+  <th>Tindakan</th>
+</tr>
+<tbody id="senarai"></tbody>
+</table>
+
+<script>
+let tempahan = JSON.parse(localStorage.getItem("tempahanBuku")) || [];
+
+paparTempahan();
+
+function tempahBuku() {
+  let nama = document.getElementById("nama").value;
+  let buku = document.getElementById("buku").value;
+  let kuantiti = document.getElementById("kuantiti").value;
+
+  if (nama == "" || kuantiti == "") {
+    alert("Sila lengkapkan semua maklumat!");
+    return;
+  }
+
+  tempahan.push({ nama, buku, kuantiti });
+  localStorage.setItem("tempahanBuku", JSON.stringify(tempahan));
+
+  paparTempahan();
+
+  document.getElementById("nama").value = "";
+  document.getElementById("kuantiti").value = "";
+}
+
+function paparTempahan() {
+  let senarai = document.getElementById("senarai");
+  senarai.innerHTML = "";
+
+  tempahan.forEach((item, index) => {
+    let row = senarai.insertRow();
+    row.insertCell(0).innerHTML = item.nama;
+    row.insertCell(1).innerHTML = item.buku;
+    row.insertCell(2).innerHTML = item.kuantiti;
+    row.insertCell(3).innerHTML =
+      `<button onclick="padam(${index})">Padam</button>`;
+  });
+}
+
+function padam(index) {
+  tempahan.splice(index, 1);
+  localStorage.setItem("tempahanBuku", JSON.stringify(tempahan));
+  paparTempahan();
+}
+</script>
+
+</body>
+</html>

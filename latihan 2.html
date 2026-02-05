@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Pendaftaran Pelajar</h2>
+
+Nama: <input type="text" id="nama">
+Kursus: <input type="text" id="kursus">
+<button onclick="daftar()">Daftar</button>
+
+<table border="1">
+<tr>
+  <th>Nama</th>
+  <th>Kursus</th>
+</tr>
+<tbody id="senarai"></tbody>
+</table>
+
+<script>
+function daftar() {
+  let nama = document.getElementById("nama").value;
+  let kursus = document.getElementById("kursus").value;
+
+  let row = document.getElementById("senarai").insertRow();
+  row.insertCell(0).innerHTML = nama;
+  row.insertCell(1).innerHTML = kursus;
+}
+</script>
+
+</body>
+</html>
